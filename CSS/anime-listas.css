@@ -1,0 +1,602 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #190026;
+  color: white;
+}
+
+header {
+  background-color: #4c2c5a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  gap: 20px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 22px;
+  background: #caaaff;
+  padding: 3px 10px;
+  color: #190026;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+
+
+/* Busca no cabeçalho */
+.header-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 400px;
+  margin: 0 20px;
+}
+
+.header-search input {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 25px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: background-color 0.3s;
+}
+
+.header-search input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.header-search input:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.header-search button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  padding: 10px;
+  cursor: pointer;
+  margin-left: 10px;
+  border-radius: 50%;
+  transition: background-color 0.3s;
+}
+
+.header-search button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Filtros no cabeçalho */
+.header-filters {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-filters select {
+  padding: 10px 15px;
+  border: 2px solid rgba(202, 170, 255, 0.3);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(76, 44, 90, 0.9), rgba(58, 42, 74, 0.9));
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 140px;
+  transition: all 0.3s ease;
+  outline: none;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.header-filters select:hover {
+  background: linear-gradient(135deg, rgba(202, 170, 255, 0.2), rgba(76, 44, 90, 0.9));
+  border-color: rgba(202, 170, 255, 0.6);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(202, 170, 255, 0.3);
+}
+
+.header-filters select:focus {
+  border-color: #caaaff;
+  box-shadow: 0 0 0 2px rgba(202, 170, 255, 0.3);
+}
+
+.header-filters select option {
+  background-color: #4c2c5a;
+  color: white;
+  padding: 8px;
+}
+
+.header-filters button {
+  padding: 10px 18px;
+  border: 2px solid #caaaff;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #caaaff, #b999ee);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  box-shadow: 0 3px 10px rgba(202, 170, 255, 0.3);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.header-filters button:hover {
+  background: linear-gradient(135deg, #b999ee, #a888dd);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(202, 170, 255, 0.4);
+  border-color: #b999ee;
+}
+
+.header-filters button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(202, 170, 255, 0.3);
+}
+
+.user-actions a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+main {
+  padding: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header da página */
+.page-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.page-header h1 {
+  color: #caaaff;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #ddd;
+  font-size: 1.2em;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 480px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.carousel {
+  display: flex;
+  justify-content:center;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  perspective: 1000px;
+}
+
+.carousel img {
+  position: absolute;
+  transition: all 0.5s ease-in-out;
+  width: 250px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  opacity: 0.3;
+  transform: scale(0.7);
+}
+
+.carousel img.active {
+  opacity: 0.8;
+  z-index: 3;
+  transform: scale(1.2);
+}
+
+.carousel img.left {
+  transform: translateX(-140px) scale(0.8);
+  opacity: 0.6;
+  z-index: 2;
+}
+
+.carousel img.right {
+  transform: translateX(140px) scale(0.8);
+  opacity: 0.6;
+  z-index: 2;
+}
+
+.arrow {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 38px;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+/* Layout principal com sidebar */
+.main-layout {
+  display: flex;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  align-items: flex-start;
+}
+
+/* Carrossel ocupa a maior parte do espaço */
+.main-layout .carousel-container {
+  flex: 1;
+  width: auto;
+  max-width: 700px;
+  position: relative;
+}
+
+/* Top 10 lateral */
+.sidebar-top10 {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 250px;
+  min-width: 250px;
+  height: fit-content;
+  flex-shrink: 0;
+  position: relative;
+  margin-left: 1000px;
+}
+
+.sidebar-top10 h3 {
+  color: #fff;
+  margin: 0 0 15px 0;
+  font-size: 1.3em;
+  text-align: center;
+  border-bottom: 2px solid #ff6b6b;
+  padding-bottom: 10px;
+
+}
+
+.sidebar-top10 ol {
+  margin: 0;
+  padding-left: 20px;
+  color: #fff;
+}
+
+.sidebar-top10 li {
+  margin: 8px 0;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+.sidebar-top10 a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.sidebar-top10 a:hover {
+  color: #ff6b6b;
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  font-weight: bold;
+}
+
+/* Estilos para filtros */
+.filters-section {
+  background-color: #2a1a3a;
+  padding: 15px 20px;
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.filters-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filters-container select {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #3a2a4a;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.filters-container select option {
+  background-color: #3a2a4a;
+  color: white;
+}
+
+.filters-container button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #caaaff;
+  color: #190026;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 14px;
+}
+
+.filters-container button:hover {
+  background-color: #b999ee;
+}
+
+/* Estilos para resultados da busca */
+.search-results {
+  margin: 20px;
+  padding: 20px;
+  background-color: #2a1a3a;
+  border-radius: 10px;
+}
+
+.search-results h3 {
+  color: #caaaff;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Grid de animes - 4 por linha */
+.anime-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.anime-card {
+  background-color: #2a1a3a;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid #4a3a5a;
+  position: relative;
+}
+
+.anime-card:hover {
+  transform: translateY(-8px);
+  border-color: #caaaff;
+  box-shadow: 0 12px 30px rgba(202, 170, 255, 0.3);
+}
+
+.anime-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.anime-card:hover img {
+  transform: scale(1.05);
+}
+
+.anime-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.anime-info h3 {
+  color: #caaaff;
+  font-size: 1.1em;
+  margin: 0 0 8px 0;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.anime-genre {
+  color: #bbb;
+  font-size: 0.85em;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.anime-episodes {
+  color: #ddd;
+  font-size: 0.8em;
+  margin: 0 0 5px 0;
+}
+
+.anime-status {
+  color: #caaaff;
+  font-size: 0.8em;
+  font-weight: 500;
+  margin: 0;
+}
+
+.user-rating {
+  background-color: #4a3a5a;
+  padding: 4px 8px;
+  border-radius: 12px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #ffd700;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.user-like {
+  background-color: #4a3a5a;
+  padding: 4px 8px;
+  border-radius: 12px;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.user-like.liked {
+  background-color: #4caf50;
+  color: white;
+}
+
+.user-like.disliked {
+  background-color: #f44336;
+  color: white;
+}
+
+/* Loading e no-results */
+.loading {
+  text-align: center;
+  padding: 50px;
+  color: #caaaff;
+  font-size: 1.2em;
+}
+
+.no-results {
+  text-align: center;
+  padding: 50px;
+  color: #ddd;
+  font-size: 1.1em;
+  background-color: #3a2a4a;
+  border-radius: 10px;
+  border: 2px dashed #4a3a5a;
+}
+
+/* Responsividade */
+@media (max-width: 1200px) {
+  .anime-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  header {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  .header-filters {
+    gap: 8px;
+  }
+
+  .header-filters select,
+  .header-filters button {
+    min-width: 100px;
+    font-size: 12px;
+  }
+
+  .anime-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .anime-card img {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  .header-search {
+    max-width: none;
+    margin: 0;
+    width: 100%;
+  }
+
+  .user-actions {
+    text-align: center;
+  }
+
+  .header-filters {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-filters select,
+  .header-filters button {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .anime-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .anime-card img {
+    height: 220px;
+  }
+
+  main {
+    padding: 20px 15px;
+  }
+
+  .page-header h1 {
+    font-size: 2em;
+  }
+
+  .page-header p {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .anime-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .anime-card img {
+    height: 300px;
+  }
+
+  .header-filters select,
+  .header-filters button {
+    max-width: 100%;
+  }
+
+  main {
+    padding: 15px 10px;
+  }
+
+  .page-header h1 {
+    font-size: 1.8em;
+  }
+}

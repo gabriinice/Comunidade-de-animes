@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AnimeList</title>
+<link rel="stylesheet" href="../CSS/anime-pagprincipal.css">
+</head>
+<body>
+  <header>
+    <div class="logo">AnimeList</div>
+
+    <!-- Barra de busca expandida -->
+    <div class="header-search">
+      <input type="text" id="searchInput" placeholder="Pesquisar" />
+      <button id="searchBtn">🔍</button>
+    </div>
+
+    <!-- Filtros no cabeçalho -->
+    <div class="header-filters">
+      <select id="genreFilter">
+        <option value="">Todos os gêneros</option>
+        <option value="Ação">Ação</option>
+        <option value="Aventura">Aventura</option>
+        <option value="Comédia">Comédia</option>
+        <option value="Drama">Drama</option>
+        <option value="Fantasia">Fantasia</option>
+        <option value="Esporte">Esporte</option>
+        <option value="Shounen">Shounen</option>
+        <option value="Sobrenatural">Sobrenatural</option>
+        <option value="Magia">Magia</option>
+      </select>
+      <select id="ratingFilter">
+        <option value="">Todas as notas</option>
+        <option value="5">5 estrelas</option>
+        <option value="4">4+ estrelas</option>
+        <option value="3">3+ estrelas</option>
+        <option value="2">2+ estrelas</option>
+        <option value="1">1+ estrelas</option>
+      </select>
+      <select id="likeFilter">
+        <option value="">Todos</option>
+        <option value="true">Gostei</option>
+        <option value="false">Não gostei</option>
+      </select>
+      <button id="clearFilters">Limpar Filtros</button>
+    </div>
+
+    <nav class="user-actions">
+      <span id="userWelcome"></span>
+      <a href="anime-pagprincipal.html">Home</a> |
+      <a href="anime-listas.html">Animes</a> |
+      <a href="minhaslistas.html">Minhas Listas</a> |
+      <a href="perfilusuario.html">Perfil</a> |
+      <a href="#" id="logoutBtn">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Container principal organizado conforme a imagem -->
+    <div class="page-container">
+
+      <!-- Seção superior: Carrossel + Top 10 -->
+      <div class="top-section">
+        <!-- Carrossel -->
+        <div class="carousel-section">
+          <div class="carousel-container">
+            <button class="carousel-arrow left" onclick="moverSlide(-1)">&#10094;</button>
+            <div class="carousel-wrapper">
+              <div class="carousel" id="carousel">
+                <div class="carousel-slide active" data-anime-id="1">
+                  <img src="../IMAGENS/attack on titan.jpeg" alt="Attack on Titan">
+                </div>
+                <div class="carousel-slide" data-anime-id="11">
+                  <img src="../IMAGENS/demonslayer.jpg" alt="Demon Slayer">
+                </div>
+                <div class="carousel-slide" data-anime-id="14">
+                  <img src="../IMAGENS/jujutsu_kaisen_poster.jpg" alt="Jujutsu Kaisen">
+                </div>
+                <div class="carousel-slide" data-anime-id="19">
+                  <img src="../IMAGENS/solo-leveling.jpg" alt="Solo Leveling">
+                </div>
+                <div class="carousel-slide" data-anime-id="4">
+                  <img src="../IMAGENS/bnha.webp" alt="My Hero Academia">
+                </div>
+                <div class="carousel-slide" data-anime-id="17">
+                  <img src="../IMAGENS/one piece.jpg" alt="One Piece">
+                </div>
+                <div class="carousel-slide" data-anime-id="21">
+                  <img src="../IMAGENS/spy family.webp" alt="Spy x Family">
+                </div>
+                <div class="carousel-slide" data-anime-id="12">
+                  <img src="../IMAGENS/frieren.jpg" alt="Frieren">
+                </div>
+              </div>
+            </div>
+            <button class="carousel-arrow right" onclick="moverSlide(1)">&#10095;</button>
+          </div>
+        </div>
+
+        <!-- Top 10 lateral -->
+        <div class="top10-section">
+          <div class="top10-container">
+            <h3>Top 10</h3>
+            <ol>
+              <li><a href="anime-detalhes.html?id=1">Attack on Titan</a></li>
+              <li><a href="anime-detalhes.html?id=17">One Piece</a></li>
+              <li><a href="anime-detalhes.html?id=11">Demon Slayer</a></li>
+              <li><a href="anime-detalhes.html?id=14">Jujutsu Kaisen</a></li>
+              <li><a href="anime-detalhes.html?id=4">My Hero Academia</a></li>
+              <li><a href="anime-detalhes.html?id=19">Solo Leveling</a></li>
+              <li><a href="anime-detalhes.html?id=21">Spy x Family</a></li>
+              <li><a href="anime-detalhes.html?id=12">Frieren: Beyond Journey's End</a></li>
+              <li><a href="anime-detalhes.html?id=10">Death Note</a></li>
+              <li><a href="anime-detalhes.html?id=5">Chainsaw Man</a></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção inferior: Resultados da Busca -->
+      <div class="bottom-section">
+        <div class="search-results" id="searchResults" style="display: none;">
+          <h3>Resultados da Busca</h3>
+          <div id="loading" class="loading" style="display: none;">
+            <p>Carregando animes...</p>
+          </div>
+          <div class="anime-grid" id="animeGrid"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Avalie animes assistidos.</strong><br>Crie listas do que pretende assistir.</p>
+  </footer>
+
+  <script src="../JAVASCRIPT/acoes-filtros-listas-avaliar.js"></script>
+  <script src="../JAVASCRIPT/usuario-loginepermissoes.js"></script>
+  <script src="../JAVASCRIPT/anime-pagprincipal.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Minhas Listas - AnimeList</title>
+  <link rel="stylesheet" href="../CSS/minhaslistas.css">
+</head>
+<body>
+  <header>
+    <div class="logo">AnimeList</div>
+    <nav class="user-actions">
+      <span id="userWelcome"></span>
+      <a href="anime-pagprincipal.html">Home</a> |
+      <a href="anime-listas.html">Animes</a> |
+      <a href="minhaslistas.html">Minhas Listas</a> |
+      <a href="perfilusuario.html">Perfil</a> |
+      <a href="#" id="logoutBtn">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="lists-container">
+      <div class="lists-header">
+        <h1>Minhas Listas de Animes</h1>
+        <div class="list-actions">
+          <button id="createListBtn" class="create-btn">Criar Nova Lista</button>
+        </div>
+      </div>
+
+      <!-- Modal para criar/editar lista -->
+      <div id="listModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2 id="modalTitle">Criar Nova Lista</h2>
+          <form id="listForm">
+            <input type="hidden" id="listId" />
+            <div class="form-group">
+              <label for="listName">Nome da Lista:</label>
+              <input type="text" id="listName" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="saveListBtn">Salvar</button>
+              <button type="button" id="cancelBtn">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Listas do usuário -->
+      <div class="user-lists" id="userLists">
+        <!-- Listas serão carregadas aqui -->
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Organize seus animes favoritos.</strong><br>Crie listas personalizadas.</p>
+  </footer>
+
+  <script src="../JAVASCRIPT/acoes-filtros-listas-avaliar.js"></script>
+  <script src="../JAVASCRIPT/usuario-loginepermissoes.js"></script>
+  <script src="../JAVASCRIPT/minhaslistas.js"></script>
+</body>
+</html>

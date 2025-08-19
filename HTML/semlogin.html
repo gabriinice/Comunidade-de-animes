@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AnimeList</title>
+  <link rel="stylesheet" href="../CSS/anime-list.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">AnimeList</div>
+    <nav class="user-actions">
+      <a href="login.html">Login</a> |
+      <a href="cadastrar.html">Cadastro</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="carousel-container">
+      <button class="arrow left" onclick="moveSlide(-1)">&#10094;</button>
+      <div class="carousel" id="carousel">
+        <img src="../IMAGENS/black_clover_poster.jpg" alt="Black Clover">
+        <img src="../IMAGENS/haikyuu.jpg" alt="Haikyuu!!">
+        <img src="../IMAGENS/jujutsu_kaisen_poster.jpg" alt="Jujutsu Kaisen">
+      </div>
+      <button class="arrow right" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="top10">
+      <h3>Top 10</h3>
+      <ol>
+        <li><a href="#">Naruto Shippuden</a></li>
+        <li><a href="#">Shingeki no Kyojin</a></li>
+        <li><a href="#">Black Clover</a></li>
+        <li><a href="#">Dragon Ball Super</a></li>
+        <li><a href="#">Boruto</a></li>
+        <li><a href="#">One Piece</a></li>
+        <li><a href="#">My Hero Academia</a></li>
+        <li><a href="#">Bleach</a></li>
+        <li><a href="#">Hunter x Hunter</a></li>
+        <li><a href="#">Solo Leveling</a></li>
+      </ol>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Avalie animes assistidos.</strong><br>Crie listas do que pretende assistir.</p>
+  </footer>
+
+  <script src="../JAVASCRIPT/acoes-filtros-listas-avaliar.js"></script>
+  <script src="../JAVASCRIPT/usuario-loginepermissoes.js"></script>
+  <script src="../JAVASCRIPT/anime-listas.js"></script>
+</body>
+</html>

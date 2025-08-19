@@ -1,0 +1,366 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #190026;
+  color: white;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #4c2c5a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 22px;
+  background: #caaaff;
+  padding: 3px 10px;
+  color: #190026;
+  border-radius: 6px;
+}
+
+.user-actions a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.user-actions a:hover {
+  color: #caaaff;
+}
+
+main {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.anime-details-container {
+  background-color: #2a1a3a;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+.anime-main-info {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.anime-poster {
+  flex-shrink: 0;
+}
+
+.anime-poster img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+.anime-info {
+  flex: 1;
+}
+
+.anime-info h1 {
+  color: #caaaff;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.anime-meta {
+  background-color: #3a2a4a;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.anime-meta p {
+  margin: 10px 0;
+  font-size: 1.1em;
+}
+
+.anime-meta strong {
+  color: #caaaff;
+}
+
+.anime-description {
+  background-color: #3a2a4a;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.anime-description h3 {
+  color: #caaaff;
+  margin-top: 0;
+}
+
+.user-actions-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.rating-section, .like-section, .list-section {
+  background-color: #3a2a4a;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.rating-section h3, .like-section h3, .list-section h3 {
+  color: #caaaff;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.star-rating {
+  display: flex;
+  gap: 5px;
+  margin: 15px 0;
+}
+
+.star {
+  font-size: 2em;
+  cursor: pointer;
+  transition: transform 0.2s;
+  opacity: 0.3;
+}
+
+.star:hover, .star.active {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.star.active {
+  color: #ffd700;
+}
+
+.like-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.like-btn, .dislike-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.like-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.like-btn:hover {
+  background-color: #45a049;
+}
+
+.like-btn.active {
+  background-color: #2E7D32;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.dislike-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.dislike-btn:hover {
+  background-color: #da190b;
+}
+
+.dislike-btn.active {
+  background-color: #c62828;
+  box-shadow: 0 0 10px rgba(244, 67, 54, 0.5);
+}
+
+.list-section select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+  background-color: #4a3a5a;
+  color: white;
+  font-size: 16px;
+}
+
+.list-section button, #removeRatingBtn, #removeLikeBtn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #caaaff;
+  color: #190026;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+}
+
+.list-section button:hover, #removeRatingBtn:hover, #removeLikeBtn:hover {
+  background-color: #b999ee;
+}
+
+.comments-section {
+  background-color: #3a2a4a;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.comments-section h3 {
+  color: #caaaff;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.add-comment {
+  margin-bottom: 30px;
+}
+
+.add-comment textarea {
+  width: 100%;
+  height: 100px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4a3a5a;
+  color: white;
+  font-size: 16px;
+  resize: vertical;
+  font-family: Arial, sans-serif;
+}
+
+.add-comment textarea::placeholder {
+  color: #ccc;
+}
+
+.add-comment button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  background-color: #caaaff;
+  color: #190026;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.add-comment button:hover {
+  background-color: #b999ee;
+}
+
+.comment {
+  background-color: #4a3a5a;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  border-left: 4px solid #caaaff;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.comment-author {
+  color: #caaaff;
+  font-weight: bold;
+}
+
+.comment-date {
+  color: #aaa;
+  font-size: 0.9em;
+}
+
+.comment-text {
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.comment-actions button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.edit-btn {
+  background-color: #2196F3;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #1976D2;
+}
+
+.delete-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #d32f2f;
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+  font-weight: bold;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .anime-main-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .anime-poster img {
+    width: 250px;
+    height: 350px;
+  }
+  
+  .anime-info h1 {
+    font-size: 2em;
+  }
+  
+  .user-actions-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .like-buttons {
+    flex-direction: column;
+  }
+  
+  main {
+    padding: 10px;
+  }
+  
+  .anime-details-container {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meu Perfil - AnimeList</title>
+  <link rel="stylesheet" href="../CSS/perfilusuario.css">
+</head>
+<body>
+  <header>
+    <div class="logo">AnimeList</div>
+    <nav class="user-actions">
+      <span id="userWelcome"></span>
+      <a href="anime-pagprincipal.html">Home</a> |
+      <a href="anime-listas.html">Animes</a> |
+      <a href="minhaslistas.html">Minhas Listas</a> |
+      <a href="perfilusuario.html">Perfil</a> |
+      <a href="#" id="logoutBtn">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="profile-container">
+      <div class="profile-header">
+        <h1>Meu Perfil</h1>
+        <div class="profile-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="totalLists">0</span>
+            <span class="stat-label">Listas</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="totalAnimes">0</span>
+            <span class="stat-label">Animes</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="totalRatings">0</span>
+            <span class="stat-label">Avaliações</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="totalComments">0</span>
+            <span class="stat-label">Comentários</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-content">
+        <!-- Informações do usuário -->
+        <div class="profile-section">
+          <h2>Informações Pessoais</h2>
+          <div class="user-info">
+            <div class="info-item">
+              <label>Nome de usuário:</label>
+              <span id="username"></span>
+            </div>
+            <div class="info-item">
+              <label>Email:</label>
+              <span id="email"></span>
+            </div>
+            <div class="info-item">
+              <label>Tipo de conta:</label>
+              <span id="userRole"></span>
+            </div>
+            <div class="info-item">
+              <label>Membro desde:</label>
+              <span id="memberSince"></span>
+            </div>
+          </div>
+          <button id="editProfileBtn" class="edit-btn">Editar Perfil</button>
+        </div>
+
+        <!-- Atividade recente -->
+        <div class="profile-section">
+          <h2>Atividade Recente</h2>
+          <div class="activity-list" id="activityList">
+            <!-- Atividades serão carregadas aqui -->
+          </div>
+        </div>
+
+        <!-- Animes favoritos (mais bem avaliados) -->
+        <div class="profile-section">
+          <h2>Animes Favoritos</h2>
+          <div class="favorite-animes" id="favoriteAnimes">
+            <!-- Animes favoritos serão carregados aqui -->
+          </div>
+        </div>
+
+        <!-- Configurações da conta -->
+        <div class="profile-section">
+          <h2>Configurações da Conta</h2>
+          <div class="account-settings">
+            <button id="changePasswordBtn" class="settings-btn">Alterar Senha</button>
+            <button id="deleteAccountBtn" class="danger-btn">Excluir Conta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para editar perfil -->
+    <div id="editProfileModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Editar Perfil</h2>
+        <form id="editProfileForm">
+          <div class="form-group">
+            <label for="newUsername">Nome de usuário:</label>
+            <input type="text" id="newUsername" required />
+          </div>
+          <div class="form-group">
+            <label for="newEmail">Email:</label>
+            <input type="email" id="newEmail" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit">Salvar</button>
+            <button type="button" id="cancelEditBtn">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal para alterar senha -->
+    <div id="changePasswordModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Alterar Senha</h2>
+        <form id="changePasswordForm">
+          <div class="form-group">
+            <label for="currentPassword">Senha atual:</label>
+            <input type="password" id="currentPassword" required />
+          </div>
+          <div class="form-group">
+            <label for="newPassword">Nova senha:</label>
+            <input type="password" id="newPassword" required />
+          </div>
+          <div class="form-group">
+            <label for="confirmNewPassword">Confirmar nova senha:</label>
+            <input type="password" id="confirmNewPassword" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit">Alterar Senha</button>
+            <button type="button" id="cancelPasswordBtn">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Gerencie seu perfil.</strong><br>Acompanhe suas estatísticas.</p>
+  </footer>
+
+  <script src="../JAVASCRIPT/acoes-filtros-listas-avaliar.js"></script>
+  <script src="../JAVASCRIPT/usuario-loginepermissoes.js"></script>
+  <script src="../JAVASCRIPT/perfilusuario.js"></script>
+</body>
+</html>

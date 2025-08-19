@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - AnimeHub</title>
+  <link rel="stylesheet" href="../CSS/login.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="login-background">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="logo-container">
+            <i class="fas fa-play-circle logo-icon"></i>
+            <h1 class="logo-text">AnimeHub</h1>
+          </div>
+          <p class="welcome-text">Bem-vindo de volta!</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <div class="input-group">
+            <div class="input-container">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" placeholder="Digite seu e-mail" required />
+              <div class="input-underline"></div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-container">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" placeholder="Digite sua senha" required />
+              <div class="input-underline"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="login-button">
+            <span class="button-text">ENTRAR</span>
+            <i class="fas fa-arrow-right button-icon"></i>
+          </button>
+        </form>
+
+        <div class="login-options">
+          <a href="#" class="forgot-password">
+            <i class="fas fa-question-circle"></i>
+            Esqueceu a senha?
+          </a>
+          <div class="divider">
+            <span>ou</span>
+          </div>
+          <a href="../HTML/cadastrar.html" class="register-link">
+            <i class="fas fa-user-plus"></i>
+            Criar nova conta
+          </a>
+        </div>
+      </div>
+
+      <div class="decorative-elements">
+        <div class="floating-element element-1"></div>
+        <div class="floating-element element-2"></div>
+        <div class="floating-element element-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../JAVASCRIPT/acoes-filtros-listas-avaliar.js"></script>
+  <script src="../JAVASCRIPT/usuario-loginepermissoes.js"></script>
+  <script src="../JAVASCRIPT/login.js"></script>
+</body>
+</html>

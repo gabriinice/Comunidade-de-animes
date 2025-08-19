@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painel Administrativo - AnimeList</title>
+  <link rel="stylesheet" href="../CSS/painel-administrador.css">
+</head>
+<body>
+  <header>
+    <div class="logo">AnimeList - Admin</div>
+    <nav class="user-actions">
+      <span id="userWelcome"></span>
+      <a href="anime-pagprincipal.html">Home</a> |
+      <a href="anime-listas.html">Animes</a> |
+      <a href="minhaslistas.html">Minhas Listas</a> |
+      <a href="perfilusuario.html">Perfil</a> |
+      <a href="#" id="logoutBtn">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="admin-container">
+      <div class="admin-header">
+        <h1>Painel Administrativo</h1>
+        <div class="admin-stats">
+          <div class="stat-card">
+            <h3>Total de Usuários</h3>
+            <span class="stat-number" id="totalUsers">0</span>
+          </div>
+          <div class="stat-card">
+            <h3>Total de Animes</h3>
+            <span class="stat-number" id="totalAnimes">0</span>
+          </div>
+          <div class="stat-card">
+            <h3>Total de Comentários</h3>
+            <span class="stat-number" id="totalComments">0</span>
+          </div>
+          <div class="stat-card">
+            <h3>Total de Avaliações</h3>
+            <span class="stat-number" id="totalRatings">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-content">
+        <!-- Gerenciamento de Usuários -->
+        <div class="admin-section">
+          <h2>Gerenciamento de Usuários</h2>
+          <div class="section-controls">
+            <input type="text" id="userSearchInput" placeholder="Buscar usuários..." />
+            <button id="searchUsersBtn">Buscar</button>
+            <button id="showAllUsersBtn">Mostrar Todos</button>
+          </div>
+          <div class="users-table-container">
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Tipo</th>
+                  <th>Cadastro</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <!-- Usuários serão carregados aqui -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Gerenciamento de Comentários -->
+        <div class="admin-section">
+          <h2>Comentários Recentes</h2>
+          <div class="section-controls">
+            <select id="animeFilterSelect">
+              <option value="">Todos os animes</option>
+            </select>
+            <button id="filterCommentsBtn">Filtrar</button>
+            <button id="showAllCommentsBtn">Mostrar Todos</button>
+          </div>
+          <div class="comments-list" id="adminCommentsList">
+            <!-- Comentários serão carregados aqui -->
+          </div>
+        </div>
+
+        <!-- Estatísticas Detalhadas -->
+        <div class="admin-section">
+          <h2>Estatísticas Detalhadas</h2>
+          <div class="stats-grid">
+            <div class="stat-detail">
+              <h4>Animes Mais Avaliados</h4>
+              <div id="topRatedAnimes"></div>
+            </div>
+            <div class="stat-detail">
+              <h4>Usuários Mais Ativos</h4>
+              <div id="mostActiveUsers"></div>
+            </div>
+            <div class="stat-detail">
+              <h4>Gêneros Mais Populares</h4>
+              <div id="popularGenres"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para editar usuário -->
+    <div id="editUserModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Editar Usuário</h2>
+        <form id="editUserForm">
+          <input type="hidden" id="editUserId" />
+          <div class="form-group">
+            <label for="editUsername">Nome de usuário:</label>
+            <input type="text" id="editUsername" required />
+          </div>
+          <div class="form-group">
+            <label for="editUserEmail">Email:</label>
+            <input type="email" id="editUserEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="editUserRole">Tipo de usuário:</label>
+            <select id="editUserRole">
+              <option value="user">Usuário</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit">Salvar</button>
+            <button type="button" id="cancelEditUserBtn">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Painel Administrativo.</strong><br>Gerencie usuários e conteúdo.</p>
+  </footer>
+
+  <script src="../JAVASCRIPT/acoes-filtros-listas-avaliar.js"></script>
+  <script src="../JAVASCRIPT/usuario-loginepermissoes.js"></script>
+  <script src="../JAVASCRIPT/painel-administrador.js"></script>
+</body>
+</html>

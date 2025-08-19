@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detalhes do Anime - AnimeList</title>
+  <link rel="stylesheet" href="../CSS/anime-detalhes.css">
+</head>
+<body>
+  <header>
+    <div class="logo">AnimeList</div>
+    <nav class="user-actions">
+      <span id="userWelcome"></span>
+      <a href="anime-pagprincipal.html">Home</a> |
+      <a href="anime-listas.html">Animes</a> |
+      <a href="minhaslistas.html">Minhas Listas</a> |
+      <a href="perfilusuario.html">Perfil</a> |
+      <a href="#" id="logoutBtn">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="anime-details-container">
+      <!-- Informações principais do anime -->
+      <div class="anime-main-info">
+        <div class="anime-poster">
+          <img id="animeImage" src="" alt="" />
+        </div>
+        <div class="anime-info">
+          <h1 id="animeTitle"></h1>
+          <div class="anime-meta">
+            <p><strong>Gêneros:</strong> <span id="animeGenres"></span></p>
+            <p><strong>Episódios:</strong> <span id="animeEpisodes"></span></p>
+            <p><strong>Status:</strong> <span id="animeStatus"></span></p>
+          </div>
+          <div class="anime-description">
+            <h3>Descrição</h3>
+            <p id="animeDescription"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ações do usuário -->
+      <div class="user-actions-section">
+        <div class="rating-section">
+          <h3>Sua Avaliação</h3>
+          <div class="star-rating">
+            <span class="star" data-rating="1">⭐</span>
+            <span class="star" data-rating="2">⭐</span>
+            <span class="star" data-rating="3">⭐</span>
+            <span class="star" data-rating="4">⭐</span>
+            <span class="star" data-rating="5">⭐</span>
+          </div>
+          <p id="currentRating">Nenhuma avaliação</p>
+          <button id="removeRatingBtn" style="display: none;">Remover Avaliação</button>
+        </div>
+
+        <div class="like-section">
+          <h3>Gostou do anime?</h3>
+          <div class="like-buttons">
+            <button id="likeBtn" class="like-btn">👍 Gostei</button>
+            <button id="dislikeBtn" class="dislike-btn">👎 Não gostei</button>
+            <button id="removeLikeBtn" style="display: none;">Remover</button>
+          </div>
+          <p id="currentLike"></p>
+        </div>
+
+        <div class="list-section">
+          <h3>Adicionar à Lista</h3>
+          <select id="userLists">
+            <option value="">Selecione uma lista</option>
+          </select>
+          <button id="addToListBtn">Adicionar</button>
+        </div>
+      </div>
+
+      <!-- Seção de comentários -->
+      <div class="comments-section">
+        <h3>Comentários</h3>
+
+        <!-- Adicionar comentário -->
+        <div class="add-comment">
+          <textarea id="commentText" placeholder="Escreva seu comentário sobre este anime..."></textarea>
+          <button id="addCommentBtn">Adicionar Comentário</button>
+        </div>
+
+        <!-- Lista de comentários -->
+        <div class="comments-list" id="commentsList">
+          <!-- Comentários serão carregados aqui -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Avalie animes assistidos.</strong><br>Crie listas do que pretende assistir.</p>
+  </footer>
+
+  <script src="../JAVASCRIPT/acoes-filtros-listas-avaliar.js"></script>
+  <script src="../JAVASCRIPT/usuario-loginepermissoes.js"></script>
+  <script src="../JAVASCRIPT/anime-detalhes.js"></script>
+</body>
+</html>

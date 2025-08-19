@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animes - AnimeList</title>
+  <link rel="stylesheet" href="../CSS/anime-listas.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="anime-pagprincipal.html">AnimeList</a>
+    </div>
+
+    <!-- Busca de animes no cabeçalho -->
+    <div class="header-search">
+      <input type="text" id="searchInput" placeholder="Pesquisar" />
+      <button id="searchBtn">🔍</button>
+    </div>
+
+    <!-- Filtros no cabeçalho -->
+    <div class="header-filters">
+      <select id="genreFilter">
+        <option value="">Todos os gêneros</option>
+        <option value="Ação">Ação</option>
+        <option value="Aventura">Aventura</option>
+        <option value="Comédia">Comédia</option>
+        <option value="Crime">Crime</option>
+        <option value="Cyberpunk">Cyberpunk</option>
+        <option value="Drama">Drama</option>
+        <option value="Esporte">Esporte</option>
+        <option value="Família">Família</option>
+        <option value="Fantasia">Fantasia</option>
+        <option value="Horror">Horror</option>
+        <option value="Isekai">Isekai</option>
+        <option value="Magia">Magia</option>
+        <option value="Mecha">Mecha</option>
+        <option value="Mistério">Mistério</option>
+        <option value="Psicológico">Psicológico</option>
+        <option value="Romance">Romance</option>
+        <option value="Samurai">Samurai</option>
+        <option value="Sci-Fi">Sci-Fi</option>
+        <option value="Shounen">Shounen</option>
+        <option value="Sobrenatural">Sobrenatural</option>
+        <option value="Super-herói">Super-herói</option>
+        <option value="Thriller">Thriller</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">Todos os status</option>
+        <option value="Em andamento">Em andamento</option>
+        <option value="Finalizado">Finalizado</option>
+      </select>
+      <select id="sortFilter">
+        <option value="title">Ordenar por Nome</option>
+        <option value="episodes">Ordenar por Episódios</option>
+        <option value="status">Ordenar por Status</option>
+      </select>
+      <button id="clearFilters">Limpar Filtros</button>
+    </div>
+
+    <nav class="user-actions">
+      <span id="userWelcome"></span>
+      <a href="anime-pagprincipal.html">Home</a> |
+      <a href="anime-listas.html">Animes</a> |
+      <a href="minhaslistas.html">Minhas Listas</a> |
+      <a href="perfilusuario.html">Perfil</a> |
+      <a href="#" id="logoutBtn">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>Todos os Animes</h1>
+      <p>Explore nossa coleção completa de animes</p>
+    </div>
+
+    <!-- Carregando animes -->
+    <div class="loading" id="loading" style="display: none;">
+      <p>Carregando animes...</p>
+    </div>
+
+    <!-- Grid de Animes -->
+    <div class="anime-grid" id="animeGrid">
+      <!-- Animes serão carregados aqui via JavaScript -->
+    </div>
+
+    <!-- Mensagem para falar que não encontrou animes -->
+    <div class="no-results" id="noResults" style="display: none;">
+      <p>Nenhum anime encontrado com os filtros selecionados.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Descubra novos animes.</strong><br>Avalie e adicione às suas listas.</p>
+  </footer>
+
+  <script src="../JAVASCRIPT/acoes-filtros-listas-avaliar.js"></script>
+  <script src="../JAVASCRIPT/usuario-loginepermissoes.js"></script>
+  <script src="../JAVASCRIPT/anime-listas.js"></script>
+</body>
+</html>
